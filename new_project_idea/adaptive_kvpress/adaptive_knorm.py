@@ -46,8 +46,13 @@ class AdaptiveKnormPress(ScorerPress):
         self.compression_ratio = ratios[0]
 
     def score(self, module, hidden_states, keys, values, attentions, kwargs):
-        # Same metric as KVPress KnormPress in current upstream: larger is better.
-        return -keys.norm(dim=-1)
+        # Match KVPress KnormPress exactly.
+        score_dtype = torch.promote_types(keys.dtype, torch.float32)
+        return -torch.linalg.vector_norm(
+            keys,
+            dim=-1,
+            dtype=score_dtype,
+        )
 
     def separation(self, scores, compression_ratio: float) -> float:
         """Normalized adjacent score gap at the intended pruning boundary."""
