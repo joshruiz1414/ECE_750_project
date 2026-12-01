@@ -3,8 +3,7 @@ import torch
 
 from model import load_model
 from adaptive_knorm import AdaptiveKnormPress
-from kvpress.presses import KnormPress
-
+from kvpress.presses.knorm_press import KnormPress
 
 MODEL_NAME = "meta-llama/Llama-3.2-1B-Instruct"
 DEVICE = "cuda:0"
