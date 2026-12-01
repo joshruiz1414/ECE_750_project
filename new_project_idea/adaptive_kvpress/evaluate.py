@@ -177,6 +177,15 @@ Answer:"""
                 sum(ratios) / len(ratios),
             )
 
+            print("\nAdaptive layer statistics:")
+
+            for s in press.statistics:
+                print(
+                    f"Layer {s['layer_index']:2d}: "
+                    f"separation={s['score_separation']:.6f}, "
+                    f"removal={s['compression_ratio']:.2f}"
+                )
+
 
 if __name__ == "__main__":
     main()
