@@ -1,0 +1,16 @@
+model:
+  name: meta-llama/Llama-3.2-1B-Instruct
+  device: cuda:0
+  dtype: float16
+compression:
+  candidate_ratios: [0.25, 0.50, 0.75]
+adaptive:
+  medium_threshold: null
+  high_threshold: null
+evaluation:
+  max_new_tokens: 128
+  batch_size: 1
+  warmup_runs: 1
+  timing_runs: 3
+  dataset: data/sample.jsonl
+results_dir: results

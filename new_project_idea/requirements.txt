@@ -1,0 +1,11 @@
+# Install the PyTorch build appropriate for your CUDA driver from pytorch.org first.
+torch>=2.4
+transformers>=4.45
+kvpress>=0.2
+accelerate>=1.0
+datasets>=3.0
+numpy>=1.26
+pandas>=2.2
+rouge-score>=0.1.2
+PyYAML>=6.0
+tqdm>=4.66

@@ -1,0 +1,2 @@
+{"id":"sanity-1","context":"The University of Waterloo is located in Waterloo, Ontario, Canada. It was founded in 1957.","question":"In which province is the University of Waterloo located?","answer":"Ontario"}
+{"id":"sanity-2","context":"A laboratory measured a sample at 21 degrees Celsius on Monday and 24 degrees Celsius on Tuesday.","question":"What temperature was measured on Tuesday?","answer":"24 degrees Celsius"}
