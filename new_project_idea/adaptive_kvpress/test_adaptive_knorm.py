@@ -8,11 +8,8 @@ class DummyModule:
     layer_idx = 0
 
 
-def main():
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-
-    print("Device:", device)
-    print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU")
+def run_test(medium, high):
+    device = "cuda"
 
     keys = torch.randn(
         1, 4, 100, 64,
@@ -28,8 +25,8 @@ def main():
 
     press = AdaptiveKnormPress(
         candidate_ratios=(0.25, 0.50, 0.75),
-        medium_threshold=0.5,
-        high_threshold=1.0,
+        medium_threshold=medium,
+        high_threshold=high,
     )
 
     new_keys, new_values = press.compress(
@@ -43,13 +40,26 @@ def main():
 
     stats = press.statistics[-1]
 
+    print(
+        f"thresholds=({medium}, {high}) "
+        f"separation={stats['score_separation']:.6f} "
+        f"ratio={stats['compression_ratio']} "
+        f"KV={keys.shape[2]}->{new_keys.shape[2]}"
+    )
+
+
+def main():
+    print("GPU:", torch.cuda.get_device_name(0))
     print()
-    print("Original KV length :", keys.shape[2])
-    print("Compressed KV length:", new_keys.shape[2])
-    print("Selected ratio     :", stats["compression_ratio"])
-    print("Score separation   :", stats["score_separation"])
-    print("Retention ratio    :", stats["retention_ratio"])
-    print("Layer               :", stats["layer_index"])
+
+    # Very easy to trigger aggressive compression
+    run_test(0.0, 0.0)
+
+    # Moderate thresholds
+    run_test(0.5, 1.0)
+
+    # Extremely high thresholds
+    run_test(100.0, 200.0)
 
 
 if __name__ == "__main__":
